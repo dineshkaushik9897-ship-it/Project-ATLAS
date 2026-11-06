@@ -1,2 +1,8 @@
-# PROJECT ATLAS - Python Dependencies
-# Required libraries will be added during development.
+# PROJECT ATLAS Python Dependencies
+
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+httpx
+openai
