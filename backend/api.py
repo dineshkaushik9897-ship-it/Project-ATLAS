@@ -35,3 +35,11 @@ def agents():
             "Analytics Agent"
         ]
     }
+
+@app.get("/script")
+def generate_script():
+    return {
+        "status": "success",
+        "title": "भारत के 3 रोचक तथ्य",
+        "script": "क्या आप जानते हैं? भारत में कई ऐसी रोचक जगहें हैं जिनका इतिहास बेहद अनोखा है। हर जगह की अपनी एक कहानी है।"
+    }
