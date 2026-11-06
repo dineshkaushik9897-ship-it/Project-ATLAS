@@ -1,0 +1,2 @@
+# PROJECT ATLAS - Python Dependencies
+# Required libraries will be added during development.
