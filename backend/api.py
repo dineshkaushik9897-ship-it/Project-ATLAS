@@ -1,40 +1,37 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
-import json
+# PROJECT ATLAS
+# FastAPI Backend
 
-class AtlasAPI(BaseHTTPRequestHandler):
+from fastapi import FastAPI
 
-    def do_GET(self):
-        if self.path == "/":
-            response = {
-                "project": "PROJECT ATLAS",
-                "status": "running",
-                "version": "1.0"
-            }
+app = FastAPI(
+    title="PROJECT ATLAS",
+    description="AI Automation System",
+    version="1.0.0"
+)
 
-        elif self.path == "/health":
-            response = {
-                "status": "healthy"
-            }
+@app.get("/")
+def home():
+    return {
+        "project": "PROJECT ATLAS",
+        "status": "running",
+        "version": "1.0"
+    }
 
-        else:
-            response = {
-                "error": "Route not found"
-            }
-            self.send_response(404)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps(response).encode())
-            return
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy"
+    }
 
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.end_headers()
-        self.wfile.write(json.dumps(response).encode())
-
-def main():
-    server = HTTPServer(("127.0.0.1", 8000), AtlasAPI)
-    print("ATLAS API started on port 8000")
-    server.serve_forever()
-
-if __name__ == "__main__":
-    main()
+@app.get("/agents")
+def agents():
+    return {
+        "agents": [
+            "Trend Research Agent",
+            "Research Agent",
+            "Video Creation Agent",
+            "Website Builder Agent",
+            "App Builder Agent",
+            "Analytics Agent"
+        ]
+    }
